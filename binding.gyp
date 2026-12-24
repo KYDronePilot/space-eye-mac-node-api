@@ -17,20 +17,23 @@
                 "<!@(node -p \"require('node-addon-api').include\")"
             ],
             "libraries": [],
-            "dependencies": [
-                "<!(node -p \"require('node-addon-api').gyp\")"
-            ],
             "defines": [
                 "NAPI_DISABLE_CPP_EXCEPTIONS"
             ],
             "xcode_settings": {
                 "MACOSX_DEPLOYMENT_TARGET": "10.10",
+                # Naming both architectures makes clang build a universal binary (Intel and
+                # Apple Silicon), whichever of the two the build machine is
                 "OTHER_CPLUSPLUSFLAGS": [
                     "-std=c++14",
-                    "-stdlib=libc++"
+                    "-stdlib=libc++",
+                    "-arch x86_64",
+                    "-arch arm64"
                 ],
                 "OTHER_LDFLAGS": [
-                    "-framework CoreFoundation -framework AppKit"
+                    "-framework CoreFoundation -framework AppKit",
+                    "-arch x86_64",
+                    "-arch arm64"
                 ]
             }
         }
