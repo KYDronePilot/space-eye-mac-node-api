@@ -1,21 +1,32 @@
 name: Build
 
+# Builds and tests on pull requests and on every push to master. Also publishes to npm when a
+# `v*` tag is pushed.
 on:
-  create:
+  push:
+    branches: [master]
     tags: [v*]
+  pull_request:
+
+permissions:
+  contents: read
+  # Lets `npm publish` sign in through npm trusted publishing instead of a token
+  id-token: write
 
 jobs:
   build:
-    runs-on: macos-latest
+    # An Apple Silicon runner. It also runs Intel programs, through Rosetta.
+    runs-on: macos-15
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v6
 
-      - name: Install Node.js, NPM and Yarn
-        uses: actions/setup-node@v2
+      - name: Install Node.js and NPM
+        uses: actions/setup-node@v6
         with:
-          node-version: 13
+          node-version: 26
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
 
       - name: Install NPM packages
         run: npm ci
@@ -23,7 +34,35 @@ jobs:
       - name: Build package
         run: npm run build
 
+      - name: Test on Apple Silicon
+        run: npm test
+        env:
+          EXPECTED_ARCH: arm64
+
+      - name: Install the Intel build of Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          architecture: x64
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Test on Intel
+        run: npm test
+        env:
+          EXPECTED_ARCH: x64
+
+      - name: Pack package
+        run: npm pack
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: space-eye-mac-node-api-*.tgz
+
       - name: Publish package
+        if: startsWith(github.ref, 'refs/tags/v')
         run: npm publish
         env:
+          # Only used if the package has no trusted publisher set up on npm
           NODE_AUTH_TOKEN: ${{ secrets.NODE_PUBLISH_TOKEN }}

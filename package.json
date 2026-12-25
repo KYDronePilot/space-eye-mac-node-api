@@ -1,13 +1,14 @@
 {
     "name": "space-eye-mac-node-api",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "description": "Native Mac API for SpaceEye app, to set multi-monitor wallpaper images",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "gypfile": true,
     "scripts": {
         "build": "gulp build",
-        "build:dev": "node-gyp -j 16 build --debug"
+        "build:dev": "node-gyp -j 16 build --debug",
+        "test": "node test/smoke.js"
     },
     "files": [
         "dist"
@@ -39,7 +40,7 @@
         "@types/node": "^14.0.13",
         "fs-extra": "^9.0.1",
         "gulp": "^4.0.2",
-        "node-gyp": "^7.0.0",
+        "node-gyp": "^13.2.0",
         "ts-node": "^8.10.2",
         "typescript": "^3.9.5"
     },
