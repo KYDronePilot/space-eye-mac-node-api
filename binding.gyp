@@ -8,7 +8,8 @@
                     "OS==\"mac\"",
                     {
                         "sources": [
-                            "cpp/desktopwallpaper.mm"
+                            "cpp/desktopwallpaper.mm",
+                            "cpp/storereview.mm"
                         ]
                     }
                 ]
@@ -32,6 +33,9 @@
                 ],
                 "OTHER_LDFLAGS": [
                     "-framework CoreFoundation -framework AppKit",
+                    # Weakly linked, since review requests need a newer macOS (10.14) than the
+                    # addon as a whole
+                    "-weak_framework StoreKit",
                     "-arch x86_64",
                     "-arch arm64"
                 ]

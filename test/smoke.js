@@ -4,7 +4,8 @@
  * Node.js and once with an Apple Silicon one to cover both halves.
  *
  * Nothing is changed: the script reads the wallpaper settings and makes one call to set a
- * wallpaper on a display that doesn't exist.
+ * wallpaper on a display that doesn't exist. The review request is only checked to be there,
+ * never called, since calling it can put a prompt on the screen.
  */
 const assert = require('assert')
 const { execFileSync } = require('child_process')
@@ -45,7 +46,7 @@ if (process.env.EXPECTED_ARCH) {
     assert.strictEqual(process.arch, process.env.EXPECTED_ARCH)
 }
 
-const { DesktopWallpaper } = require('..')
+const { DesktopWallpaper, StoreReview } = require('..')
 console.log(`Addon loaded in ${process.arch} Node.js ${process.version}`)
 
 assert.strictEqual(DesktopWallpaper.GetWallpaperPathForScreen(INVALID_DISPLAY_ID), '')
@@ -62,6 +63,9 @@ assert.throws(
         }),
     /Invalid displayID/
 )
+
+// Not called: see the note at the top
+assert.strictEqual(typeof StoreReview.RequestReview, 'function')
 
 // Reported for information only: a display listed here isn't always one that AppKit can see
 for (const displayID of getDisplayIDs()) {
