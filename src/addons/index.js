@@ -1,5 +1,6 @@
+const { StoreReview, ...DesktopWallpaper } = require('./desktopwallpaper.node')
+
 module.exports = {
-    DesktopWallpaper: {
-        ...require('./desktopwallpaper.node')
-    }
+    DesktopWallpaper,
+    StoreReview
 }

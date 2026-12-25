@@ -2,6 +2,8 @@
 
 #import <Appkit/Appkit.h>
 
+#include "storereview.h"
+
 NSScreen *GetScreenWithID(CGDirectDisplayID id) {
     for (NSScreen *screen in [NSScreen screens]) {
         NSDictionary *screenDictionary = [screen deviceDescription];
@@ -114,6 +116,7 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
   exports.Set("SetWallpaper", Napi::Function::New(env, SetWallpaper));
   exports.Set("GetWallpaperPathForScreen", Napi::Function::New(env, GetWallpaperPathForScreen));
   exports.Set("GetWallpaperOptionsForScreen", Napi::Function::New(env, GetWallpaperOptionsForScreen));
+  exports.Set("StoreReview", StoreReviewAPI::Init(env, Napi::Object::New(env)));
   return exports;
 }
 
