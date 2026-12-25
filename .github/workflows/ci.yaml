@@ -55,7 +55,7 @@ jobs:
       - name: Pack package
         run: npm pack
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: package
           path: space-eye-mac-node-api-*.tgz
